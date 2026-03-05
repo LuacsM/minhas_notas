@@ -13,10 +13,13 @@ class ValidarAlunoResponse {
 
   factory ValidarAlunoResponse.fromJson(Map<String, dynamic> json) {
     return ValidarAlunoResponse(
-      valido: json['valido'],
-      emailInstitucionalCadastrado: json['email_institucional_cadastrado'] ?? false,
-      mensagem: json['mensagem'],
-      token: json['token_validacao'],
+      // API atual retorna "aluno_valido"
+      valido: (json['valido'] ?? json['aluno_valido'] ?? false) as bool,
+      // Considera que existe e-mail institucional se o campo "email" vier preenchido
+      emailInstitucionalCadastrado:
+          (json['email_institucional_cadastrado'] ?? (json['email'] != null)) as bool,
+      mensagem: json['mensagem'] as String?,
+      token: json['token_validacao'] as String?,
     );
   }
 }
